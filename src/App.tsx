@@ -4,18 +4,24 @@ import { Header } from './components/Header'
 import { SearchBar } from './components/SearchBar'
 import { MovieList } from './components/MovieList'
 
+function normalizeSearchTerm(value: string) {
+  return value.trim().toLowerCase()
+}
+
 function App() {
   const [query, setQuery] = useState('')
   const [searchTerm, setSearchTerm] = useState('')
 
-  const filteredMovies = searchTerm
+  const normalizedSearchTerm = normalizeSearchTerm(searchTerm)
+
+  const filteredMovies = normalizedSearchTerm
     ? mockMovies.filter((movie) =>
-        movie.title.toLowerCase().includes(searchTerm.toLowerCase()),
+        movie.title.toLowerCase().includes(normalizedSearchTerm),
       )
     : mockMovies
 
   function handleSearch() {
-    setSearchTerm(query.trim())
+    setSearchTerm(normalizeSearchTerm(query))
   }
 
   return (

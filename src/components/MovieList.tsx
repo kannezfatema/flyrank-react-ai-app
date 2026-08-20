@@ -7,7 +7,7 @@ interface MovieListProps {
 
 export function MovieList({ movies }: MovieListProps) {
   if (movies.length === 0) {
-    return <p className="movie-list__empty">No movies found. Try a different search.</p>
+    return <p className="movie-list__empty">No movies found</p>
   }
 
   return (
